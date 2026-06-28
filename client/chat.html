@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Chat Pro | Active Room Dashboard</title>
+  <meta name="description" content="Engage in secure real-time messaging, pick emoji reactions, send simulated uploads, and view active users lists.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        Aura Chat Pro
+      </a>
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="rooms.html" class="nav-link">Chat Rooms</a></li>
+        <li><a href="profile.html" class="nav-link">Profile</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Chat Dashboard Container -->
+  <main class="chat-app-container">
+    <div class="chat-grid-dashboard" id="chat-dashboard">
+      <!-- Mobile Backdrop Overlay -->
+      <div class="sidebar-overlay-backdrop" id="sidebar-overlay-backdrop"></div>
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="chat-sidebar">
+        <!-- Sidebar User Header Info -->
+        <div class="sidebar-user-header">
+          <div class="user-profile-circle" id="sidebar-user-avatar"></div>
+          <div class="user-details">
+            <h3 class="user-details-name" id="sidebar-user-name">User</h3>
+            <span class="user-details-status"><span class="online-dot"></span> Active Session</span>
+          </div>
+        </div>
+
+        <!-- Sidebar Scroll Content -->
+        <div class="sidebar-scroll-content">
+          <!-- Active Channels -->
+          <div>
+            <div class="sidebar-section-title">
+              <span>Rooms Channels</span>
+              <button class="sidebar-actions-btn" id="sidebar-add-room-btn" title="Create a Room" onclick="window.location.href='rooms.html'">➕</button>
+            </div>
+            <ul class="sidebar-list" id="sidebar-rooms-list">
+              <!-- Dynamically populated room links -->
+            </ul>
+          </div>
+
+          <!-- Active Users in Room -->
+          <div>
+            <div class="sidebar-section-title">
+              <span>Online Users (<span id="room-users-count">1</span>)</span>
+            </div>
+            <ul class="sidebar-list" id="sidebar-users-list">
+              <!-- Dynamically populated online users -->
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER PANEL (Active Chat Screen) -->
+      <section class="chat-main-panel">
+        <!-- Top Action Header Bar -->
+        <header class="chat-panel-header">
+          <div class="room-header-title">
+            <button class="mobile-sidebar-toggle-btn" id="mobile-sidebar-toggle" aria-label="Toggle Sidebar">☰</button>
+            <span class="room-header-hash">#</span>
+            <span id="room-name-heading">General Chat</span>
+          </div>
+          
+          <div class="chat-header-actions">
+            <!-- Message Search Box -->
+            <div class="header-search-bar">
+              <input type="text" id="search-messages-input" placeholder="Search message text...">
+              <span class="header-search-icon">🔍</span>
+            </div>
+            <!-- Profile Page Link Shortcut -->
+            <button class="sidebar-actions-btn" title="View Profile" onclick="window.location.href='profile.html'" style="font-size: 18px;">👤</button>
+          </div>
+        </header>
+
+        <!-- Message Feed -->
+        <div class="chat-messages-container" id="chat-messages-container">
+          <!-- Welcome & Chat messages injected dynamically -->
+        </div>
+
+        <!-- Typing status bar -->
+        <div class="typing-status-bar" id="typing-status-container">
+          <!-- "User is typing..." animations injected here -->
+        </div>
+
+        <!-- Bottom Chat Input Bar -->
+        <footer class="chat-input-bar">
+          <!-- Emojis Popover Panel -->
+          <div class="emoji-popover" id="emoji-popover">
+            <div class="sidebar-section-title" style="margin-bottom: 6px;">
+              <span>Select Emojis</span>
+            </div>
+            <div class="emoji-grid-list" id="emoji-grid">
+              <!-- Emojis injected by chat.js -->
+            </div>
+          </div>
+
+          <div class="chat-input-wrapper">
+            <!-- Emoji Button -->
+            <button class="chat-emoji-trigger" id="emoji-trigger-btn" title="Insert Emoji">😀</button>
+            
+            <!-- Message TextBox -->
+            <textarea id="message-textbox" class="chat-message-textbox" placeholder="Type a message..." rows="1"></textarea>
+            
+            <!-- File Attachment Button -->
+            <input type="file" id="attachment-file-input" style="display: none;">
+            <button class="chat-attachment-trigger" id="attachment-trigger-btn" title="Attach simulated file">📎</button>
+          </div>
+
+          <!-- Send Message Button -->
+          <button class="btn-send-message" id="send-message-btn" title="Send message">➔</button>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <!-- Include Socket.IO script -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

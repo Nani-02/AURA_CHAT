@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile Stats | Aura Chat Pro</title>
+  <meta name="description" content="View user statistics, customize profile options, select themes, or manage active storage sessions.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        Aura Chat Pro
+      </a>
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="rooms.html" class="nav-link">Chat Rooms</a></li>
+        <li><a href="profile.html" class="nav-link active">Profile</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Content Page -->
+  <main class="container content-card">
+    <div class="glass-card">
+      <div class="about-title" style="text-align: center; margin-bottom: 30px;">
+        <h2>Your Profile Workspace</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: start;">
+        <!-- Left Side: Avatar selector & Name change -->
+        <section style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;">
+          <div class="user-profile-circle" id="profile-avatar-display" style="width: 120px; height: 120px; border-width: 4px; box-shadow: var(--accent-glow);"></div>
+          
+          <div>
+            <h3 id="profile-name-display" style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 4px;">User</h3>
+            <span class="room-category" style="background: rgba(16, 185, 129, 0.15); color: var(--success); font-size: 11px;">Active Session</span>
+          </div>
+
+          <!-- Edit Form -->
+          <form id="edit-profile-form" style="width: 100%; margin-top: 10px;">
+            <div class="form-group" style="text-align: left;">
+              <label for="edit-username" class="form-label">Change Username</label>
+              <input type="text" id="edit-username" class="form-control" placeholder="Update Nickname..." required minlength="3" maxlength="15">
+            </div>
+
+            <!-- Avatar Select list -->
+            <div class="form-group" style="text-align: left;">
+              <label class="form-label">Update Avatar</label>
+              <div class="avatar-selection-grid" id="edit-avatar-grid" style="grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;">
+                <div class="avatar-option" data-avatar="astronaut"></div>
+                <div class="avatar-option" data-avatar="nerd"></div>
+                <div class="avatar-option" data-avatar="hacker"></div>
+                <div class="avatar-option" data-avatar="phoenix"></div>
+                <div class="avatar-option" data-avatar="kitty"></div>
+                <div class="avatar-option" data-avatar="dj"></div>
+                <div class="avatar-option" data-avatar="wizard"></div>
+                <div class="avatar-option" data-avatar="robo"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;">Save Profile Changes</button>
+          </form>
+        </section>
+
+        <!-- Right Side: Stats details & Preferences -->
+        <section style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Statistics Card -->
+          <div class="tech-info-item" style="margin: 0; background: rgba(255, 255, 255, 0.01);">
+            <h3 style="font-family: var(--font-display); font-size: 18px; margin-bottom: 16px; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;">Activity Statistics</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div>
+                <span class="form-label" style="margin-bottom: 2px;">Total Messages Sent</span>
+                <span id="stat-total-messages" style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--accent-primary);">0</span>
+              </div>
+              <div>
+                <span class="form-label" style="margin-bottom: 2px;">Custom Rooms Created</span>
+                <span id="stat-created-rooms" style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--accent-secondary);">0</span>
+              </div>
+            </div>
+            
+            <div style="margin-top: 16px;">
+              <span class="form-label" style="margin-bottom: 6px;">Joined Rooms History</span>
+              <div id="stat-joined-rooms" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <!-- List of channels previously joined -->
+                <span class="room-category" style="background: rgba(255,255,255,0.05); color: var(--text-secondary);">None</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preferences Card -->
+          <div class="tech-info-item" style="margin: 0; background: rgba(255, 255, 255, 0.01);">
+            <h3 style="font-family: var(--font-display); font-size: 18px; margin-bottom: 16px; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;">Preferences</h3>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="pref-theme-select" class="form-label">Theme Preference</label>
+              <select id="pref-theme-select" class="form-control">
+                <option value="dark">Dark Theme (Neon slate)</option>
+                <option value="light">Light Theme (Cool blue)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Logout Card -->
+          <div class="tech-info-item" style="margin: 0; background: rgba(239, 68, 68, 0.03); border-color: rgba(239, 68, 68, 0.12);">
+            <h3 style="font-family: var(--font-display); font-size: 18px; color: var(--danger); margin-bottom: 12px;">Danger Zone</h3>
+            <p class="feature-desc" style="margin-bottom: 16px;">This will completely clear your cached message logs, stats history, remember credentials, and log you out.</p>
+            <button class="btn" id="btn-clear-profile" style="background: var(--danger); color: white; width: 100%;">Clear Profile & Sign Out ➔</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Aura Chat Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

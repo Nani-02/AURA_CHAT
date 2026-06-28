@@ -1,0 +1,19 @@
+{
+  "name": "aura-chat-pro",
+  "version": "1.0.0",
+  "description": "Premium Multi-Page Real-Time Chat Application",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "author": "Aura Chat Team",
+  "license": "MIT"
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Chat Pro | Premium Real-Time Chat Platform</title>
+  <meta name="description" content="Aura Chat Pro is a modern, responsive, multi-page real-time chat application powered by Node.js, Express, and Socket.IO.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        Aura Chat Pro
+      </a>
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="rooms.html" class="nav-link">Chat Rooms</a></li>
+        <li><a href="profile.html" class="nav-link">Profile</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+        <a href="login.html" class="btn btn-primary" id="nav-auth-btn">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <h1 class="hero-title">Real-Time Messaging,<br>Elevated to <span>Aura Chat Pro</span></h1>
+      <p class="hero-desc">
+        Experience a state-of-the-art real-time chat environment featuring glassmorphism design, custom channels, live typing animations, synthesized ambient sounds, and full theme synchronization.
+      </p>
+      <div class="hero-buttons">
+        <a href="login.html" class="btn btn-primary">Start Chatting Now</a>
+        <a href="about.html" class="btn btn-secondary">Learn How it Works</a>
+      </div>
+      
+      <!-- Interactive Hero Preview Widget -->
+      <div class="hero-preview container glass-panel">
+        <div class="preview-bar">
+          <div class="preview-dot"></div>
+          <div class="preview-dot"></div>
+          <div class="preview-dot"></div>
+        </div>
+        <div class="preview-content">
+          <!-- Animated elements simulating chat interaction -->
+          <div class="chat-messages-container" style="width: 100%; max-width: 500px; overflow: hidden; pointer-events: none;">
+            <div class="message-bubble-wrapper" style="opacity: 0.9;">
+              <div class="message-sender-avatar" data-avatar-svg="astronaut"></div>
+              <div class="message-content-box">
+                <div class="message-meta-header">
+                  <span class="message-sender-name" style="color: var(--accent-primary);">Leo (Astronaut)</span>
+                  <span class="message-timestamp">Just now</span>
+                </div>
+                <div class="message-bubble">Hello guys! Welcome to Aura Chat. The styling here is amazing! 😍</div>
+              </div>
+            </div>
+            
+            <div class="message-bubble-wrapper outgoing" style="opacity: 0.95;">
+              <div class="message-sender-avatar" data-avatar-svg="hacker"></div>
+              <div class="message-content-box">
+                <div class="message-meta-header">
+                  <span class="message-sender-name">You (Hacker)</span>
+                  <span class="message-timestamp">Just now</span>
+                </div>
+                <div class="message-bubble">Thanks Leo! Yes, glassmorphism, responsive sidebar, custom rooms, everything works in real time.</div>
+              </div>
+            </div>
+            
+            <div class="message-system-log">💡 Tip: Create a room and invite others by sharing the name!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Why Aura Chat Pro?</h2>
+        <p class="section-desc">We combine premium design with high-performance communication systems.</p>
+      </div>
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Real-Time Messaging</h3>
+          <p class="feature-desc">Powered by Socket.IO, send and receive messages instantly. Zero lag, high availability.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">📁</div>
+          <h3 class="feature-title">Custom Chat Rooms</h3>
+          <p class="feature-desc">Create your own public or private rooms or join pre-defined popular channels in coding, gaming, and art.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3 class="feature-title">Premium Aesthetics</h3>
+          <p class="feature-desc">Enjoy full dark/light theme switching, responsive sidebar grids, animated buttons, and soft glow effects.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🔊</div>
+          <h3 class="feature-title">Synthesized Sounds</h3>
+          <p class="feature-desc">Includes Web Audio API synthesized bubble chirps and double tones, avoiding broken asset URLs.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">✍️</div>
+          <h3 class="feature-title">Typing Alerts</h3>
+          <p class="feature-desc">See who is active and typing inside the chat rooms in real time to avoid messages collisions.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">Search Messages</h3>
+          <p class="feature-desc">Quickly find specific words or phrases inside the current room feed with dynamic text highlighting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Used Section -->
+  <section class="tech-section">
+    <div class="container">
+      <h2 class="section-title">Core Technology Stack</h2>
+      <p class="section-desc">Developed using industry-standard modern web frameworks and protocols.</p>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <span style="color:#61dafb">🌐</span> Socket.IO
+        </div>
+        <div class="tech-card">
+          <span style="color:#68a063">🟢</span> Node.js
+        </div>
+        <div class="tech-card">
+          <span style="color:#828282">🚀</span> Express.js
+        </div>
+        <div class="tech-card">
+          <span style="color:#e34f26">🔥</span> HTML5 & CSS3
+        </div>
+        <div class="tech-card">
+          <span style="color:#f7df1e">🟨</span> Vanilla JS
+        </div>
+        <div class="tech-card">
+          <span style="color:#9c27b0">🎵</span> Web Audio API
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <span class="footer-logo">⚡ Aura Chat Pro</span>
+      <p class="footer-text">&copy; 2026 Aura Chat Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Update Auth button if user is already logged in
+    const authBtn = document.getElementById('nav-auth-btn');
+    const savedUser = localStorage.getItem('aura-username');
+    if (authBtn) {
+      if (savedUser) {
+        authBtn.innerText = 'Open Dashboard';
+        authBtn.href = 'rooms.html';
+      }
+    }
+
+    // Make all feature cards clickable to open app
+    const appTargetUrl = savedUser ? 'rooms.html' : 'login.html';
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('click', () => {
+        window.location.href = appTargetUrl;
+      });
+    });
+  </script>
+</body>
+</html>

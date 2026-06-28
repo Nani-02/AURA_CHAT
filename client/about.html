@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Aura Chat Pro | Technical Details</title>
+  <meta name="description" content="Technical details, workflows, and specifications about WebSockets vs Socket.IO.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        Aura Chat Pro
+      </a>
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">☰</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="rooms.html" class="nav-link">Chat Rooms</a></li>
+        <li><a href="profile.html" class="nav-link">Profile</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About Project Content -->
+  <main class="container content-card">
+    <article class="glass-card">
+      <header class="section-header" style="margin-bottom: 32px;">
+        <span class="hero-tagline" style="margin-bottom: 12px;">Architecture &amp; Protocol Details</span>
+        <h2 class="about-title" style="margin-bottom: 0;">About Aura Chat Pro</h2>
+      </header>
+      
+      <p class="about-para">
+        <strong>Aura Chat Pro</strong> is a premium, real-time multi-room messaging system. The application focuses on delivering clean visual styling alongside robust socket-based messaging.
+      </p>
+
+      <h3 style="font-family: var(--font-display); font-size: 20px; margin: 24px 0 12px; color: var(--accent-primary);">WebSocket vs Socket.IO</h3>
+      <p class="about-para">
+        While the two are heavily related, it is crucial to understand the design differences:
+      </p>
+      
+      <div class="tech-info-grid">
+        <div class="tech-info-item">
+          <h4 style="font-family: var(--font-display); font-size: 16px; margin-bottom: 8px; color: var(--text-primary);">🔌 Raw WebSockets</h4>
+          <p class="feature-desc">
+            The WebSocket protocol is an HTML5 standard providing full-duplex communication channels over a single TCP connection. It operates directly at the socket level. You must manually implement features like reconnection, connection fallback, and message routing.
+          </p>
+        </div>
+        <div class="tech-info-item">
+          <h4 style="font-family: var(--font-display); font-size: 16px; margin-bottom: 8px; color: var(--accent-secondary);">🚀 Socket.IO</h4>
+          <p class="feature-desc">
+            A powerful JavaScript library that abstracts WebSockets. It starts with HTTP Long-Polling and upgrades to WebSocket. It adds out-of-the-box features: heartbeats, automatic reconnection, room namespaces, packet buffering, and custom event structures.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-display); font-size: 20px; margin: 24px 0 12px; color: var(--accent-primary);">Real-Time Data Workflow</h3>
+      <p class="about-para">
+        Here is how data flows in real-time between clients when messages are sent in Aura Chat Pro:
+      </p>
+
+      <!-- Workflow Step List -->
+      <div class="workflow-section">
+        <ol style="margin-left: 20px; color: var(--text-secondary); line-height: 1.8;">
+          <li style="margin-bottom: 8px;">
+            <strong style="color: var(--text-primary);">Establish Handshake:</strong> Client initiates HTTP handshake requesting upgrade. Server upgrades standard HTTP to Socket.io WebSockets link.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong style="color: var(--text-primary);">Join Room Channel:</strong> Client sends a `join-room` payload. Server maps the socket ID to the corresponding room channel using the `users.js` module.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong style="color: var(--text-primary);">Emit Event:</strong> User types a message and clicks send. The client triggers a custom event `chat-message` carrying the text payload.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong style="color: var(--text-primary);">Broadcasting:</strong> The server intercepts the event, stamps it with metadata (timestamp, user, avatar name) and broadcasts to all sockets joined in that specific room namespace.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong style="color: var(--text-primary);">Visual Update & Feedback:</strong> Connected clients receive the payload, format the text, trigger a synthesized audio notification, and update the scroll position.
+          </li>
+        </ol>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Aura Chat Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
